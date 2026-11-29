@@ -122,7 +122,7 @@ export function PayrollMock() {
       </div>
       <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
         <span className="text-xs text-neutral-600">Net total</span>
-        {/* Privacy mode: amounts are masked on shared screens. */}
+        {/* Amounts withheld: the viewer's role does not include pay. */}
         <span className="text-base font-semibold tracking-widest text-warning-strong">••• •••</span>
       </div>
     </MockPanel>

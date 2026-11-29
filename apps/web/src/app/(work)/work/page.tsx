@@ -34,23 +34,26 @@ export const metadata: Metadata = pageMetadata({
   },
 });
 
+// Only what Munaxa Work does today (walkthrough M-6, 29 Nov 2026). Expense claims, e-signature,
+// payslip self-service, reports and exports were listed here and do not exist yet; they come back
+// when they ship.
 const capabilities = [
-  { t: 'Org structure', d: 'Departments, positions and reporting lines that drive approvals.' },
-  { t: 'Employee self-service', d: 'Payslips, leave balances and requests, without emailing HR.' },
+  { t: 'Org structure', d: 'Legal entities, departments, positions and reporting lines.' },
   {
-    t: 'Documents and contracts',
-    d: 'Contracts and letters stored on the employee record, signed electronically.',
+    t: 'Employee records',
+    d: 'Names in Arabic and English, identifiers, contacts and employment history.',
   },
   {
-    t: 'Shifts and schedules',
-    d: 'Rotations and shift patterns that attendance and payroll understand.',
+    t: 'Documents',
+    d: 'Contracts and ID documents on the employee record, with expiry dates and verification.',
   },
-  { t: 'Expense claims', d: 'Claims with receipts, routed for approval and paid through payroll.' },
+  {
+    t: 'Schedules and attendance',
+    d: 'Work schedules and rest days that leave and attendance count against.',
+  },
   { t: 'Training records', d: 'Courses, certifications and renewal dates per employee.' },
-  {
-    t: 'Reports and exports',
-    d: 'Headcount, turnover, leave and payroll reports, ready to export.',
-  },
+  { t: 'Letters', d: 'Employment letters issued from the employee record.' },
+  { t: 'Assets', d: 'Laptops, phones and cards issued to employees, and returned on exit.' },
   { t: 'Roles and permissions', d: 'HR, finance and managers each see only what they need.' },
 ];
 
@@ -65,12 +68,12 @@ const faqs = [
     a: 'Yes. Munaxa Work has its own license and runs on its own. It does not depend on Munaxa School or Munaxa Docs.',
   },
   {
-    q: 'Can it follow our leave and overtime policies?',
-    a: 'Yes. Accruals, carry-over, overtime verification and approval chains are configured, not custom-coded, so the system applies your policy consistently.',
+    q: 'Can it follow our leave policies?',
+    a: 'Yes. Leave types, accruals, carry-over and working schedules are configured, not custom-coded, so the system applies your policy consistently.',
   },
   {
     q: 'Who can see salary information?',
-    a: 'Only roles you allow. Access is role-based, every view of pay data is audited, and privacy mode hides figures on shared screens.',
+    a: 'Only roles you allow. Access is role-based, and fields a person is not permitted to see, such as national IDs and pay, are withheld from them.',
   },
 ];
 
@@ -130,8 +133,8 @@ export default function WorkPage() {
           primaryCta={copy.ctaLong}
           bullets={[
             'Hire-to-retire on one record',
-            'Payroll by exception',
-            'Privacy mode for salary data',
+            'Arabic and English, right to left',
+            'Sensitive fields hidden by role',
           ]}
           shot={{
             src: '/shots/work-dashboard.png',
@@ -149,7 +152,7 @@ export default function WorkPage() {
               value: '4',
               text: 'Connected modules: hiring and onboarding, time and leave, payroll, and performance.',
             },
-            { value: '0', text: 'Spreadsheets needed to close the monthly payroll.' },
+            { value: '2', text: 'Languages on every record: Arabic and English.' },
           ]}
         />
         <FeaturesIntro
@@ -161,10 +164,10 @@ export default function WorkPage() {
           index="01"
           label="Hiring and onboarding"
           title="From signed offer to productive first day."
-          body="Openings, candidate pipelines and offer approvals lead straight into an onboarding checklist. Each task has an owner and a due date, and the new hire's record is ready before they arrive."
+          body="Requisitions, candidates and offers lead straight into an onboarding checklist. Each task has an owner and a due date, and the new hire's record is ready before they arrive."
           checks={[
-            'Offer approvals routed by department and budget',
-            'Onboarding tasks for HR, IT, finance and the manager',
+            'Offers approved before they are made',
+            'Onboarding tasks with owners and due dates',
           ]}
           visual={<OnboardingMock />}
         />
@@ -173,11 +176,8 @@ export default function WorkPage() {
           index="02"
           label="Time and leave"
           title="Your leave policy, applied the same way every time."
-          body="Accruals, carry-over, overtime and approval chains are configured once. Managers approve in context, with balances and attendance shown alongside each request."
-          checks={[
-            'Overtime checked against attendance automatically',
-            'Approval chains that follow your org structure',
-          ]}
+          body="Leave types, accruals and carry-over are configured once. Every request is counted against the employee's own working week, so a Sunday to Thursday schedule is counted as one."
+          checks={['Working days counted from each schedule', 'Balances kept per leave type']}
           visual={<LeaveMock />}
           visualFirst
         />
@@ -185,12 +185,9 @@ export default function WorkPage() {
           product="work"
           index="03"
           label="Payroll"
-          title="Close payroll in hours, not days."
-          body="Attendance, leave and variable pay flow into the run on their own. You review only the exceptions, approve, and payslips go out with an audit record behind every figure."
-          checks={[
-            'Exceptions surfaced before cutoff',
-            'Privacy mode hides salaries on shared screens',
-          ]}
+          title="Payroll runs you can trace."
+          body="Runs are calculated from each contract's pay, approved leave and recorded attendance, reviewed and approved before they are final, and every line keeps the reason it was calculated. Country statutory rules are added one country at a time, once a payroll specialist has verified them."
+          checks={['Approval before a run is final', 'Every line traceable to its source']}
           visual={<PayrollMock />}
         />
         <Feature
@@ -198,9 +195,9 @@ export default function WorkPage() {
           index="04"
           label="Performance"
           title="Reviews built on a year of evidence."
-          body="Goals and check-ins live on the employee record all year. When the review cycle opens, the evidence is already there, and HR can see progress and calibrate across teams."
+          body="Goals and review templates live on the employee record. When the review cycle opens, reviewers are invited, and HR can see progress and calibrate across teams."
           checks={[
-            'Goals, check-ins and 1:1 notes in one place',
+            'Goals and review templates in one place',
             'Cycle progress and calibration for HR',
           ]}
           visual={<ReviewMock />}
@@ -210,7 +207,7 @@ export default function WorkPage() {
         <Capabilities productName="Munaxa Work" items={capabilities} shaded />
         <SecurityStrip
           title="Salary data deserves enterprise-grade protection."
-          text="Single sign-on with MFA, role-based access, a hash-chained audit trail, encryption with key rotation and session control. All of it comes standard."
+          text="One Munaxa sign-in with sessions that end the moment you sign out, role-based access to every record, each company's data kept apart from every other, and encryption in transit and at rest."
         />
         <Faq title="Questions HR teams ask us." items={copy.faqs} />
         <DemoBand product="work" title={copy.demoTitle} sub={copy.demoSub}>

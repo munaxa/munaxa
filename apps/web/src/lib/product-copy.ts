@@ -48,15 +48,15 @@ export const productCopy: Record<BrandedProductId, ProductCopy> = {
       },
       {
         t: 'Attendance and leave',
-        d: 'Your leave policies and overtime rules, applied automatically.',
+        d: 'Your leave policies and work schedules, applied the same way every time.',
       },
       {
-        t: 'Payroll by exception',
-        d: 'Attendance and leave flow into the run. You review only what needs a decision.',
+        t: 'Traceable payroll',
+        d: 'Contract pay, leave and attendance flow into the run, with the reason behind every line.',
       },
       {
         t: 'Performance cycles',
-        d: 'Goals, check-ins and calibrated reviews on the same record.',
+        d: 'Goals and calibrated reviews on the same record.',
       },
     ],
   },
