@@ -45,6 +45,9 @@ export function SiteFooter({ blurb, company }: { blurb: string; company: NavLink
             <Link href="/terms" className="hover:text-foreground">
               Terms of use
             </Link>
+            <Link href="/delete-account" className="hover:text-foreground">
+              Delete your account
+            </Link>
           </nav>
         </div>
       </div>
