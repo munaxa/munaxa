@@ -13,6 +13,7 @@ const pages: { path: string; image?: string }[] = [
   { path: '/contact', image: site.ogImage },
   { path: '/privacy' },
   { path: '/terms' },
+  { path: '/delete-account' },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
