@@ -12,6 +12,7 @@ const pages: { path: string; image?: string }[] = [
   { path: '/about', image: site.ogImage },
   { path: '/contact', image: site.ogImage },
   { path: '/privacy' },
+  { path: '/privacy/work-app' },
   { path: '/terms' },
   { path: '/delete-account' },
 ];
