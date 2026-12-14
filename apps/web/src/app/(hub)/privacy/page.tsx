@@ -7,7 +7,7 @@ import { site } from '@/lib/site';
 const title = 'Privacy policy';
 const description =
   'How Munaxa Corporate collects, uses and protects personal data on munaxa.com, under the Jordanian Personal Data Protection Law No. 24 of 2023.';
-const updated = '13 October 2026';
+const updated = '14 December 2026';
 
 export const metadata: Metadata = pageMetadata({
   title: `${title} | Munaxa`,
@@ -37,6 +37,7 @@ const sections: ProseSection[] = [
     body: [
       'This policy covers personal data we collect through this website, through contact and waitlist requests, and in sales and support correspondence with prospective customers.',
       'It does not cover data that our customers put into Munaxa School, Munaxa Work or Munaxa Docs, such as student, employee or document records. For that data the customer (the school, employer or organization) is the controller, and Munaxa processes it only on the customer’s instructions under the customer agreement and its data processing terms. If your school or employer uses a Munaxa product, please contact them first about your data; we will support them in answering you.',
+      'The Munaxa Work mobile app has its own privacy policy at www.munaxa.com/privacy/work-app.',
     ],
   },
   {
