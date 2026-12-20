@@ -7,7 +7,7 @@ import { site } from '@/lib/site';
 const title = 'Terms of use';
 const description =
   'The terms that apply to using munaxa.com, governed by the laws of the Hashemite Kingdom of Jordan.';
-const updated = '13 October 2026';
+const updated = '20 December 2026';
 
 export const metadata: Metadata = pageMetadata({
   title: `${title} | Munaxa`,
@@ -19,7 +19,9 @@ export const metadata: Metadata = pageMetadata({
 /*
  * Terms for the website itself, governed by Jordanian law (Civil Law No. 43 of 1976, Electronic
  * Transactions Law No. 15 of 2015, Cybercrime Law No. 17 of 2023). Subscriptions to the products are
- * governed by each customer's own agreement, which section 2 says prevails.
+ * governed by each customer's own agreement, which section 2 says prevails. Section 3 says what happens
+ * to a customer's data when a subscription ends; keep it in step with Control's subscription states,
+ * the deletion job and the retention section of the privacy policy.
  */
 const sections: ProseSection[] = [
   {
@@ -35,6 +37,22 @@ const sections: ProseSection[] = [
     body: [
       'The website describes Munaxa School, Munaxa Work and Munaxa Docs. Its content is general information and an invitation to contact us; it is not an offer capable of acceptance. Features, availability and products marked as launching soon may change.',
       'Use of any Munaxa product is governed by a separate written agreement or order with the customer. If that agreement conflicts with these terms, the agreement prevails.',
+    ],
+  },
+  {
+    id: 'customer-data',
+    heading: 'Your organization’s data when a subscription ends',
+    body: [
+      'This section explains what happens to the data a customer puts into Munaxa School, Munaxa Work or Munaxa Docs in our cloud. The customer’s own agreement may set different terms; if it does, the agreement prevails.',
+      [
+        'If a payment is late, the product keeps working. After a grace period of 14 days, unless the agreement sets another, the customer can no longer add users, employees or files, and the product then becomes read-only. No data is deleted at this stage.',
+        'When a subscription is cancelled or ends, the customer’s administrators can still sign in for 90 days to export their records, but can no longer change them. Munaxa Work exports each area, such as people, attendance, leave and payroll; Munaxa Docs gives a bulk download of documents and their audit reports; Munaxa School stays available read-only.',
+        'If the customer subscribes again within those 90 days, everything is restored as it was.',
+        'After the 90 days, we delete the customer’s data from our live systems within 30 days. Copies in our encrypted backups are deleted as the backups expire, within a further 35 days, and are not used for anything in the meantime. Deleted data cannot be recovered.',
+        'A customer can ask us in writing to delete its data sooner. We keep data longer only where the law requires us to, or while it is needed for a legal claim, and only for that purpose. We keep our own invoices and contract records with the customer for as long as Jordanian tax and commercial law requires.',
+      ],
+      'Payroll, tax, social security, attendance, leave and school records may have to be kept for several years after a subscription ends, for example under the Income Tax Law, the Social Security Law and the Labour Law. The customer controls that data and is responsible for keeping it for as long as the law requires, so please export what you need before the 90 days end.',
+      'For a Munaxa product installed on the customer’s own servers, the data stays on those servers and the customer decides how long to keep it.',
     ],
   },
   {
