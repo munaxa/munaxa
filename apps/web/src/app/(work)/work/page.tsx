@@ -181,9 +181,9 @@ export default function WorkPage() {
               <div className="ey">Apps</div>
               <h2 className="h2 m d">On every employee’s phone.</h2>
               <p className="sub">
-                The Munaxa Work app for Android, with iPhone coming soon. Clock in only inside the
-                work area, ask for leave, claims and letters, and open payslips. Managers approve
-                from the same app.
+                The Munaxa Work app for Android and iPhone. Clock in only inside the work area, ask
+                for leave, claims and letters, and open payslips. Managers approve from the same
+                app.
               </p>
             </div>
             <div className="phones">
