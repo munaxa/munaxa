@@ -206,7 +206,7 @@ html:has(.bx .hd) {
   font-size: 13px;
   color: rgba(255, 255, 255, 0.8);
   border-radius: 999px;
-  padding: 7px 14px 7px 8px;
+  padding: 7px 14px;
 }
 .bx .kicker b {
   background: #fff;
@@ -1586,4 +1586,21 @@ html:has(.bx .hd) {
 /* Eyebrows on a dark section read in the light accent, never the dark product colour. */
 .bx .night .ey {
   color: var(--hi);
+}
+/* A product page names itself in the banner: its logo, then what it is. */
+.bx .plock {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.bx .plock img {
+  display: block;
+  height: 64px;
+  width: auto;
+}
+@media (max-width: 860px) {
+  .bx .plock img {
+    height: 48px;
+  }
 }
