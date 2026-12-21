@@ -42,12 +42,15 @@ const features = [
     t: 'Search inside every file',
     d: 'Full-text search, including scanned paper, filtered by what each reader may see.',
   },
-  { t: 'Read and acknowledge', d: 'Required reading per revision, with who confirmed it.' },
+  {
+    t: 'Retention and legal hold',
+    d: 'Keep each document type for as long as it must be kept, and freeze records under legal hold.',
+  },
 ];
 
 const included = [
   { t: 'Controlled templates', d: 'New documents start from approved ones.' },
-  { t: 'Retention and legal hold', d: 'Per document type.' },
+  { t: 'Check out and check in', d: 'One editor at a time, nothing overwritten.' },
   { t: 'Bulk actions', d: 'Approve or update many at once.' },
   { t: 'Dashboards', d: 'Overdue approvals by department.' },
   { t: 'API and webhooks', d: 'Connect other systems.' },
@@ -78,7 +81,7 @@ const faqs = [
 const audit = [
   { t: 'Signature witnessed · SOP-2026-0014', h: 'Sally Haj · 09:42' },
   { t: 'Revision 3 published', h: 'Omar Nasser · 09:15' },
-  { t: 'Read and acknowledged · 42 people', h: 'Yesterday · 16:30' },
+  { t: 'Legal hold applied · Contracts', h: 'Yesterday · 16:30' },
   { t: 'Approval delegated · 3 days', h: 'Lina Saleh · Yesterday' },
 ];
 
