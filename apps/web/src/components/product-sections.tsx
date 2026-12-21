@@ -143,7 +143,7 @@ export function Facts({ items }: { items: { value: string; text: string }[] }) {
 
 export function FeaturesIntro({ product, title }: { product: BrandedProductId; title: string }) {
   return (
-    <div id="features" className={cn(container, 'pt-28 pb-6')}>
+    <div id="key-features" className={cn(container, 'pt-28 pb-6')}>
       <div className="flex max-w-3xl flex-col gap-4">
         <div className={cn('text-sm font-semibold', productTone[product].eyebrow)}>
           What&apos;s inside

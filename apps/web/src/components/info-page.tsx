@@ -1,10 +1,8 @@
-import { SiteFooter } from '@/components/site-footer';
-import { SiteHeader } from '@/components/site-header';
-import { site } from '@/lib/site';
+import { Footer, HubHeader } from '@/components/bold/chrome';
 
 /**
- * The frame for the hub's text pages (About, Contact, Privacy, Terms): the hub header and footer
- * around a single readable column.
+ * The frame for the hub's text pages (About, Contact, Privacy, Terms): the dark hub header with a
+ * short title band, then a single readable column on white, then the shared footer.
  */
 export function InfoPage({
   eyebrow,
@@ -21,34 +19,21 @@ export function InfoPage({
   children: React.ReactNode;
 }) {
   return (
-    <>
-      <SiteHeader
-        links={[
-          { label: 'School', href: '/school' },
-          { label: 'Work', href: '/work' },
-          { label: 'Docs', href: '/docs' },
-          { label: 'Security', href: '/#security' },
-        ]}
-        cta={{ label: 'Contact us', href: '/contact' }}
-      />
-      <main className="mx-auto max-w-3xl px-8 pt-20 pb-28">
-        <div className="text-sm font-semibold text-primary-700">{eyebrow}</div>
-        <h1 className="font-display mt-4 text-4xl leading-tight font-semibold tracking-tight lg:text-5xl">
-          {title}
-        </h1>
-        {updated && <p className="mt-4 text-sm text-muted-foreground">Last updated: {updated}</p>}
-        {intro && <p className="mt-6 text-lg leading-relaxed text-neutral-600">{intro}</p>}
-        <div className="mt-12">{children}</div>
-      </main>
-      <SiteFooter
-        blurb={site.description}
-        company={[
-          { label: 'About Munaxa', href: '/about' },
-          { label: 'Security', href: '/#security' },
-          { label: 'Contact', href: '/contact' },
-        ]}
-      />
-    </>
+    <div className="bx p-hub">
+      <section className="hero plain-hero">
+        <div className="art" aria-hidden="true" />
+        <div className="glow" aria-hidden="true" />
+        <HubHeader />
+        <div className="w hcont">
+          <div className="ey on-dark">{eyebrow}</div>
+          <h1 className="h1 d">{title}</h1>
+          {updated && <p className="lead">Last updated: {updated}</p>}
+          {intro && <p className="lead">{intro}</p>}
+        </div>
+      </section>
+      <main className="mx-auto max-w-3xl px-6 pt-16 pb-28 sm:px-8">{children}</main>
+      <Footer />
+    </div>
   );
 }
 
