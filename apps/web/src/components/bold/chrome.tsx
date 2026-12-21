@@ -129,13 +129,10 @@ export function ProductHeader({
   return (
     <header className="hd">
       <div className="w">
-        <a
-          href={productRoutes[product]}
-          className="brand"
-          aria-label={`${productNames[product]} home`}
-        >
+        {/* The logo goes to munaxa.com, the usual place for a site's home (owner, 21 Dec). */}
+        <Link href="/" className="brand" aria-label="Munaxa home">
           <ProductLockup product={product} height={34} />
-        </a>
+        </Link>
         <nav className="nav" aria-label={productNames[product]}>
           {links.map((l) => (
             <a key={l.href} href={l.href}>
@@ -145,20 +142,10 @@ export function ProductHeader({
         </nav>
         <div className="hd-end">
           <span className="other">
-            <Link href="/" className="home">
-              <img
-                src="/branding/group/logos/symbol.png"
-                alt=""
-                width={16}
-                height={16}
-                style={{ filter: 'brightness(0) invert(1)' }}
-              />
-              Munaxa home
-            </Link>
-            <span className="sep" aria-hidden="true" />
-            Also:
+            Also from Munaxa:
             {others.map((p) => (
-              <a key={p} href={productRoutes[p]}>
+              <a key={p} href={productRoutes[p]} className={`chip p-${p}`}>
+                <span className="dot" aria-hidden="true" />
                 {productNames[p].replace('Munaxa ', '')}
               </a>
             ))}
