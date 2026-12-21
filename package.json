@@ -2,7 +2,7 @@
   "name": "munaxa",
   "version": "0.1.0",
   "private": true,
-  "description": "Munaxa Corporate — the company website and the ecosystem's org-level standards. An independent repository consuming the shared design system from @munaxa/*.",
+  "description": "Munaxa Corporate \u2014 the company website and the ecosystem's org-level standards. An independent repository consuming the shared design system from @munaxa/*.",
   "license": "UNLICENSED",
   "packageManager": "pnpm@10.33.0",
   "engines": {
@@ -42,6 +42,9 @@
       "esbuild",
       "sharp",
       "unrs-resolver"
-    ]
+    ],
+    "overrides": {
+      "@munaxa/platform": "^1.8.0"
+    }
   }
 }

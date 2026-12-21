@@ -1,0 +1,28 @@
+# TEMPORARY: refreshes pnpm-lock.yaml for the @munaxa/platform 1.8.0 bump, then is deleted (prints the new lockfile into the log; nothing is pushed).
+name: tmp lockfile refresh
+on:
+  push:
+    branches: [claude/project-thread-n7k229]
+    paths: [.github/workflows/tmp-lockfile-refresh.yml]
+permissions:
+  contents: read
+  packages: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: claude/project-thread-n7k229
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@munaxa'
+      - run: pnpm install --lockfile-only
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          grep -n "'@munaxa/platform@" pnpm-lock.yaml
+          echo LOCKSTART; gzip -9c pnpm-lock.yaml | base64 -w0; echo; echo LOCKEND
