@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { anchor } from '@/lib/anchor';
 import { ProductPage } from '@/components/bold/product-page';
 import { DemoForm } from '@/components/demo-form';
 import { JsonLd, productJsonLd } from '@/components/json-ld';
@@ -97,7 +98,7 @@ export default function DocsPage() {
       <ProductPage
         product="docs"
         links={[
-          { label: 'Features', href: '#key-features' },
+          { label: 'Features', href: anchor('features') },
           { label: 'Audit', href: '#audit' },
           { label: 'Security', href: '#security' },
           { label: 'FAQ', href: '#faq' },

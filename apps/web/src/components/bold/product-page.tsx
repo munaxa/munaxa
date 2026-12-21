@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { BrandedProductId } from '@munaxa/ui';
 import { Footer, ProductHeader, productNames, type Link } from './chrome';
+import { anchor } from '@/lib/anchor';
 
 export interface Item {
   t: string;
@@ -60,7 +61,7 @@ export function ProductPage(p: {
             <a className="btn white" href="#demo">
               Book a 30-minute walk-through →
             </a>
-            <a className="btn glass" href="#key-features">
+            <a className="btn glass" href={anchor('features')}>
               See the features
             </a>
           </div>
@@ -80,7 +81,7 @@ export function ProductPage(p: {
       </section>
 
       <main>
-        <section id="key-features" className="sec">
+        <section id="features" className="sec">
           <div className="w">
             <div className="ey">Features</div>
             <h2 className="h2 d">{p.featuresTitle}</h2>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { anchor } from '@/lib/anchor';
 import { Phone } from '@/components/bold/chrome';
 import { ProductPage } from '@/components/bold/product-page';
 import { DemoForm } from '@/components/demo-form';
@@ -94,7 +95,7 @@ export default function SchoolPage() {
       <ProductPage
         product="school"
         links={[
-          { label: 'Features', href: '#key-features' },
+          { label: 'Features', href: anchor('features') },
           { label: 'Families', href: '#families' },
           { label: 'Apps', href: '#apps' },
           { label: 'Security', href: '#security' },
