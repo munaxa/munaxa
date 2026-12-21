@@ -76,10 +76,10 @@ const faqs = [
 ];
 
 const audit = [
-  { t: 'Signature witnessed · SOP-2026-0014', h: 'a3f2…9c' },
-  { t: 'Revision 3 published', h: '77be…41' },
-  { t: 'Read and acknowledged · 42 people', h: '1c9a…7d' },
-  { t: 'Approval delegated · 3 days', h: 'f63b…6e' },
+  { t: 'Signature witnessed · SOP-2026-0014', h: 'Dana Haddad · 09:42' },
+  { t: 'Revision 3 published', h: 'Omar Nasser · 09:15' },
+  { t: 'Read and acknowledged · 42 people', h: 'Yesterday · 16:30' },
+  { t: 'Approval delegated · 3 days', h: 'Lina Saleh · Yesterday' },
 ];
 
 export default function DocsPage() {
@@ -158,7 +158,7 @@ export default function DocsPage() {
               {audit.map((a) => (
                 <div key={a.t} className="row">
                   <span>{a.t}</span>
-                  <code>{a.h}</code>
+                  <span className="who">{a.h}</span>
                 </div>
               ))}
             </div>

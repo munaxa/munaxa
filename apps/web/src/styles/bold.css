@@ -912,3 +912,7 @@
 .bx main a.underline {
   text-decoration: underline;
 }
+.bx .log .who {
+  color: #8d97ab;
+  white-space: nowrap;
+}
