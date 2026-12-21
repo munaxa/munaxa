@@ -126,8 +126,8 @@ export default function SchoolPage() {
           <DemoForm
             product="school"
             page="/school"
-            namePlaceholder="Rania Khalil"
-            emailPlaceholder="rania@school.edu.jo"
+            namePlaceholder="Sally Haj"
+            emailPlaceholder="sally@school.edu.jo"
             organization={{ label: 'School', placeholder: 'School name' }}
             detail={{ label: 'Students', placeholder: 'e.g. 600' }}
             submitLabel="Book a 30-minute walk-through"
