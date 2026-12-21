@@ -76,6 +76,26 @@ const faqs = [
     a: 'Yes. Leave types, yearly days, carry-over and approval steps are set per company.',
   },
   {
+    q: 'Can we bring in our current employees and salaries?',
+    a: 'Yes. We load your employees and salaries for you, and HR sets each person’s starting leave balance. Clock-ins and shift rotas can be imported from Excel at any time.',
+  },
+  {
+    q: 'Does it pay end of service, unused leave, loans and overtime?',
+    a: 'Yes. Each is worked out in the payroll run and shown as its own line on the payslip, including income tax on end of service pay.',
+  },
+  {
+    q: 'Does it work with our fingerprint devices?',
+    a: 'Yes, through the Munaxa connector. It reads ZKTeco (ZKBio) and Suprema (BioStar) clocks, and time-clock databases in Access or SQL Server, alongside clock-in from the app.',
+  },
+  {
+    q: 'How is our data kept safe?',
+    a: 'Each person sees only what their role allows. Every change is recorded with who made it and when, and sign-in can use two-step or a passkey.',
+  },
+  {
+    q: 'Is it in Arabic?',
+    a: 'Yes. The admin website, the employee and manager portals, the app and the payslip are all in Arabic and English.',
+  },
+  {
     q: 'Do we need other Munaxa products?',
     a: 'No. Munaxa Work is sold and runs on its own. It does not depend on Munaxa School or Munaxa Docs.',
   },
