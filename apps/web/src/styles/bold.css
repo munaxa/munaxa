@@ -916,3 +916,16 @@
   color: #8d97ab;
   white-space: nowrap;
 }
+
+/* Munaxa corporate (About, Contact and the legal pages): the group navy, not a product colour. */
+.bx.p-corp {
+  --c: #2b3a67;
+  --c2: #141d35;
+  --glow: rgba(43, 58, 103, 0.6);
+  --accent: #9babd5;
+  --art: url('/art/corporate.webp');
+  --tint: #f4f7fe;
+}
+.bx.p-corp .hero {
+  background: #0a0e1a;
+}

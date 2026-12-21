@@ -19,7 +19,7 @@ export function InfoPage({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bx p-hub">
+    <div className="bx p-corp">
       <section className="hero plain-hero">
         <div className="art" aria-hidden="true" />
         <div className="glow" aria-hidden="true" />
