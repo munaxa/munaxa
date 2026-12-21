@@ -142,11 +142,11 @@ export default function SchoolPage() {
           <div className="w apps">
             <div className="phones" style={{ justifyContent: 'flex-start' }}>
               <Phone
-                src="/screens/school-parent-bus.webp"
+                src="/screens/iphone/school-parent-bus.webp"
                 alt="Munaxa School parent app: Bus 7 on the map of Amman, on its way to the family’s stop"
               />
               <Phone
-                src="/screens/school-parent-bus-ar.webp"
+                src="/screens/iphone/school-parent-bus-ar.webp"
                 alt="The same parent app screen in Arabic"
                 className="up"
               />
