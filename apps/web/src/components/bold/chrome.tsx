@@ -233,7 +233,7 @@ export function Phone({
 }) {
   return (
     <div className={`phone${className ? ` ${className}` : ''}`}>
-      <img src={src} alt={alt} width={440} height={956} loading={priority ? 'eager' : 'lazy'} />
+      <img src={src} alt={alt} width={640} height={1300} loading={priority ? 'eager' : 'lazy'} />
     </div>
   );
 }

@@ -188,16 +188,16 @@ export default function WorkPage() {
             </div>
             <div className="phones">
               <Phone
-                src="/screens/work-home.webp"
+                src="/screens/iphone/work-home.webp"
                 alt="Munaxa Work app home: clock in, the work area on the map and leave days"
               />
               <Phone
-                src="/screens/work-leave.webp"
+                src="/screens/iphone/work-leave.webp"
                 alt="Munaxa Work app: leave days, requests and claims"
                 className="up"
               />
               <Phone
-                src="/screens/work-payslip.webp"
+                src="/screens/iphone/work-payslip.webp"
                 alt="Munaxa Work app: Sally’s payslip, net pay 2,122.150 JOD"
               />
             </div>

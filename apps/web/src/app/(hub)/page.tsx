@@ -73,7 +73,10 @@ const bands: Band[] = [
     ],
     shot: '/shots/work-dashboard.webp',
     shotAlt: 'Munaxa Work admin home: who is in today, approvals waiting and the payroll month',
-    phone: { src: '/screens/work-home.webp', alt: 'Munaxa Work app: clock in and leave days' },
+    phone: {
+      src: '/screens/iphone/work-home.webp',
+      alt: 'Munaxa Work app: clock in and leave days',
+    },
   },
   {
     product: 'school',
@@ -87,7 +90,7 @@ const bands: Band[] = [
     shot: '/shots/school-dashboard.webp',
     shotAlt: 'Munaxa School dashboard: students, attendance today and fee collection',
     phone: {
-      src: '/screens/school-parent-bus.webp',
+      src: '/screens/iphone/school-parent-bus.webp',
       alt: 'Munaxa School parent app: the school bus on the map, on its way',
     },
   },
