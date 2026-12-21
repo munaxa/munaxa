@@ -86,6 +86,45 @@ export function LeaveMock() {
   );
 }
 
+/* Jordan payroll proof, under the hero. Made-up employee; the card says "Example". */
+
+const payslip = [
+  { label: 'Basic salary', value: '1,000.000' },
+  { label: 'Social Security, employee 7.5%', value: '−75.000' },
+  { label: 'Income tax', value: '−12.500' },
+];
+
+export function PayslipMock() {
+  return (
+    <MockPanel product="work" className="flex flex-col gap-3.5">
+      <CardHead title="Payslip · November 2026">
+        <Pill tone="muted">Example</Pill>
+      </CardHead>
+      <div className="flex items-center gap-3">
+        <Initials>OK</Initials>
+        <TwoLine title="Omar Khalil" sub="Accountant · Amman" />
+      </div>
+      <div className="flex flex-col">
+        {payslip.map((l) => (
+          <div key={l.label} className={cn('flex items-center gap-3 py-2.5 text-sm', rowRule)}>
+            <span className="flex-1 text-neutral-600">{l.label}</span>
+            <span className="font-mono tabular-nums">{l.value}</span>
+          </div>
+        ))}
+        <div className="flex items-center gap-3 pt-3">
+          <span className="font-display flex-1 text-sm font-semibold">Net pay (JOD)</span>
+          <span className="font-display text-lg font-semibold tabular-nums text-primary-900">
+            912.500
+          </span>
+        </div>
+      </div>
+      <div className="rounded-lg bg-primary-50 px-3.5 py-2.5 text-xs text-neutral-600">
+        Each line shows the rule, rate and period it came from.
+      </div>
+    </MockPanel>
+  );
+}
+
 /* 03 · Payroll */
 
 const progress = [
