@@ -216,6 +216,8 @@ html:has(.bx .hd) {
   font-size: 12px;
 }
 .bx .h1 {
+  /* One colour per title: the product's own light shade from the platform (owner, 21 Dec). */
+  color: var(--hi);
   font-size: 84px;
   line-height: 0.98;
   font-weight: 700;
@@ -223,7 +225,7 @@ html:has(.bx .hd) {
   max-width: 880px;
 }
 .bx .h1 .g {
-  color: var(--hi);
+  color: inherit;
 }
 .bx .lead {
   font-size: 20px;
@@ -1561,17 +1563,25 @@ html:has(.bx .hd) {
 .bx.p-corp .hero {
   background: #0a0e1a;
 }
-.bx .other .home {
+.bx .other .chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
   color: #fff;
   font-weight: 600;
 }
-.bx .other .sep {
-  width: 1px;
-  height: 16px;
-  background: rgba(255, 255, 255, 0.25);
+.bx .other .chip:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.bx .other .chip .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--dot);
 }
 /* Eyebrows on a dark section read in the light accent, never the dark product colour. */
 .bx .night .ey {
