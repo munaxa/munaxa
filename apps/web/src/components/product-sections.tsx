@@ -187,7 +187,8 @@ export function Feature({
 }: {
   product: BrandedProductId;
   id?: string;
-  index: string;
+  /** Section number shown before the label, e.g. 01. Leave out for an unnumbered section. */
+  index?: string;
   label: string;
   title: string;
   body: string;
@@ -201,9 +202,7 @@ export function Feature({
   const tone = productTone[product];
   const copy = (
     <div className="flex max-w-md flex-col gap-4">
-      <Eyebrow product={product}>
-        {index} · {label}
-      </Eyebrow>
+      <Eyebrow product={product}>{index ? `${index} · ${label}` : label}</Eyebrow>
       <h3 className="font-display text-3xl leading-tight font-semibold tracking-tight lg:text-4xl">
         {title}
       </h3>

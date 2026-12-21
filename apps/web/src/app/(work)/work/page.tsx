@@ -3,7 +3,13 @@ import { DemoForm } from '@/components/demo-form';
 import { Faq } from '@/components/faq';
 import { pageMetadata } from '@/components/root-document';
 import { JsonLd, productJsonLd } from '@/components/json-ld';
-import { LeaveMock, OnboardingMock, PayrollMock, ReviewMock } from '@/components/mocks/work';
+import {
+  LeaveMock,
+  OnboardingMock,
+  PayrollMock,
+  PayslipMock,
+  ReviewMock,
+} from '@/components/mocks/work';
 import {
   Capabilities,
   DemoBand,
@@ -20,10 +26,10 @@ import { productTone } from '@/lib/products';
 import { site } from '@/lib/site';
 
 const description =
-  'Munaxa Work is a human capital management system covering hiring, onboarding, attendance, leave, payroll and performance on one employee record.';
+  'Munaxa Work runs payroll in Jordan with Social Security and income tax included, and keeps hiring, attendance, leave and performance on one employee record, in Arabic and English.';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Munaxa Work: HR, payroll and human capital management',
+  title: 'Munaxa Work: HR and payroll software for Jordan',
   description,
   path: '/work',
   image: {
@@ -91,14 +97,15 @@ const copy = site.workLaunchingSoon
       faqs: [launchFaq, ...faqs],
     }
   : {
-      ctaShort: 'Contact us',
-      ctaLong: 'Contact us',
-      demoTitle: 'Talk to us about Munaxa Work.',
+      ctaShort: 'Book a walk-through',
+      ctaLong: 'Book a 30-minute walk-through',
+      demoTitle: 'Book a 30-minute walk-through of Munaxa Work.',
       demoSub:
-        'Tell us about your departments, policies and payroll cycle, and a Munaxa Work specialist will get back to you.',
-      formNote: 'A Munaxa Work specialist will get back to you.',
+        'Tell us about your company and your payroll cycle. We reply within one working day, Sunday to Thursday, to agree a time, and in the call we run a month of payroll, leave and attendance in Munaxa Work.',
+      formNote: 'We reply within one working day, Sunday to Thursday.',
       sentTitle: 'Request received.',
-      sentBody: 'A Munaxa Work specialist will be in touch soon.',
+      sentBody:
+        'We’ll reply within one working day, Sunday to Thursday, to agree a time for your walk-through.',
       faqs,
     };
 
@@ -126,10 +133,10 @@ export default function WorkPage() {
       <main>
         <ProductHero
           product="work"
-          kicker="HR and payroll software"
+          kicker="HR and payroll software for Jordan"
           {...(site.workLaunchingSoon ? { badge: 'Launching soon' } : {})}
-          title="One employee record, from offer to payslip."
-          sub="Hiring, onboarding, attendance, leave, payroll and performance in one human capital management system. Nothing is typed in twice, and every number can be traced."
+          title="Run payroll in Jordan, Social Security and income tax included."
+          sub="Leave, attendance and payroll on one employee record, in Arabic and English. Every number on the payslip shows where it came from."
           primaryCta={copy.ctaLong}
           bullets={[
             'Hire-to-retire on one record',
@@ -141,6 +148,19 @@ export default function WorkPage() {
             alt: 'Munaxa Work HR dashboard',
             url: 'work.munaxa.com',
           }}
+        />
+        <Feature
+          product="work"
+          id="jordan-payroll"
+          label="Payroll in Jordan"
+          title="Checked line by line against payslips from a Jordanian accountant."
+          body="Munaxa Work calculates Jordanian Social Security and income tax for every employee, then gives you the payslips and the bank transfer list. We ran it against real payslips prepared by a Jordanian accountant, and every line matched to the fils."
+          checks={[
+            'Social Security on each employee’s Social Security wage',
+            'Income tax from the yearly brackets and exemptions',
+            'Payslips and a bank transfer list when the run is final',
+          ]}
+          visual={<PayslipMock />}
         />
         <Facts
           items={[
@@ -186,7 +206,7 @@ export default function WorkPage() {
           index="03"
           label="Payroll"
           title="Payroll runs you can trace."
-          body="Runs are calculated from each contract's pay, approved leave and recorded attendance, reviewed and approved before they are final, and every line keeps the reason it was calculated. Country statutory rules are added one country at a time, once a payroll specialist has verified them."
+          body="Runs are calculated from each contract's pay, approved leave and recorded attendance, reviewed and approved before they are final, and every line keeps the reason it was calculated. Jordanian Social Security and income tax are built in. Other countries are added one at a time, once a payroll specialist has verified them."
           checks={['Approval before a run is final', 'Every line traceable to its source']}
           visual={<PayrollMock />}
         />
