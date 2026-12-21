@@ -1,25 +1,13 @@
 import type { Metadata } from 'next';
-import { DemoForm } from '@/components/demo-form';
-import { Faq } from '@/components/faq';
-import { pageMetadata } from '@/components/root-document';
-import { JsonLd, productJsonLd } from '@/components/json-ld';
-import { AuditMock, LifecycleMock, SearchMock, WorkflowMock } from '@/components/mocks/docs';
-import {
-  Capabilities,
-  DemoBand,
-  Facts,
-  Feature,
-  FeaturesIntro,
-  ProductHero,
-  SecurityStrip,
-} from '@/components/product-sections';
-import { SiteFooter } from '@/components/site-footer';
-import { SiteHeader } from '@/components/site-header';
 import { anchor } from '@/lib/anchor';
+import { ProductPage } from '@/components/bold/product-page';
+import { DemoForm } from '@/components/demo-form';
+import { JsonLd, productJsonLd } from '@/components/json-ld';
+import { pageMetadata } from '@/components/root-document';
 import { productTone } from '@/lib/products';
 
 const description =
-  'Munaxa Docs is an enterprise document management system with controlled lifecycles, approval workflows, electronic signatures, OCR search and a tamper-proof audit trail.';
+  'Munaxa Docs is a document control system with controlled lifecycles, approval workflows, witnessed electronic signatures, search inside every file and a tamper-evident audit trail.';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Munaxa Docs: Document control and management system',
@@ -29,59 +17,69 @@ export const metadata: Metadata = pageMetadata({
     src: '/shots/docs-dashboard.png',
     width: 1600,
     height: 1000,
-    alt: 'Munaxa Docs home dashboard',
+    alt: 'Munaxa Docs home',
   },
 });
 
-const capabilities = [
+const features = [
   {
-    t: 'Controlled templates',
-    d: 'New documents start from approved templates, so formats stay consistent.',
+    t: 'Lifecycle and revisions',
+    d: 'Draft, review, approval, published and retired; a permanent number on approval.',
   },
   {
-    t: 'Read and acknowledge',
-    d: 'Assign required reading and track who has confirmed each revision.',
+    t: 'Number on every approved copy',
+    d: 'Document number and revision printed on every page, including Word, Excel and drawings.',
   },
   {
-    t: 'Retention and legal hold',
-    d: 'Retention policies per document type, with legal hold that overrides them.',
+    t: 'Approval workflows',
+    d: 'Steps in order, deadlines, escalation and delegation while people are away.',
   },
   {
-    t: 'Delegation',
-    d: 'Hand your approvals to a deputy for a set period, with full traceability.',
+    t: 'Witnessed e-signatures',
+    d: 'The signer is checked again and the meaning of each signature recorded.',
   },
   {
-    t: 'Bulk operations',
-    d: 'Approve, reassign or update metadata across many documents at once.',
+    t: 'Search inside every file',
+    d: 'Full-text search, including scanned paper, filtered by what each reader may see.',
   },
-  {
-    t: 'Dashboards and reports',
-    d: 'Overdue approvals, review cycles and document status across departments.',
-  },
-  { t: 'API and webhooks', d: 'Connect other systems through API access and event webhooks.' },
-  {
-    t: 'Federated sign-in and SIEM',
-    d: 'Sign in with your identity provider and stream events to your SIEM.',
-  },
+  { t: 'Read and acknowledge', d: 'Required reading per revision, with who confirmed it.' },
+];
+
+const included = [
+  { t: 'Controlled templates', d: 'New documents start from approved ones.' },
+  { t: 'Retention and legal hold', d: 'Per document type.' },
+  { t: 'Bulk actions', d: 'Approve or update many at once.' },
+  { t: 'Dashboards', d: 'Overdue approvals by department.' },
+  { t: 'API and webhooks', d: 'Connect other systems.' },
+  { t: 'Company sign-in', d: 'Sign in with your identity provider.' },
+  { t: 'Your own mail server', d: 'Notifications from your company email.' },
+  { t: 'Drawings', d: 'DWG and DXF with the number in the title block.' },
 ];
 
 const faqs = [
   {
     q: 'How is this different from SharePoint or Google Drive?',
-    a: 'File shares store files. Munaxa Docs controls records: every document has an identity, a permanent number, a lifecycle state, an owner and an unalterable history, with workflows and signatures built in.',
+    a: 'File shares store files. Munaxa Docs controls records: every document has a permanent number, a lifecycle, an owner and a history that cannot be quietly changed, with workflows and signatures built in.',
   },
   {
     q: 'Will it satisfy our auditors?',
-    a: 'It is designed for audit. Signatures re-verify identity and record their meaning, the audit trail is hash-chained so it cannot be quietly changed, and retention and legal hold are built in.',
+    a: 'It is built for audit. Signatures check the signer again and record their meaning, the history is chained so it cannot be quietly changed, and retention and legal hold are built in.',
   },
   {
     q: 'Can it connect to our other systems?',
-    a: 'Yes. Munaxa Docs includes API access, webhooks, federated sign-in through your identity provider and a SIEM event stream.',
+    a: 'Yes, through the API, webhooks and sign-in with your company’s identity provider.',
   },
   {
-    q: 'Is it sold separately from other Munaxa products?',
-    a: 'Yes. Munaxa Docs has its own license and runs on its own. It does not depend on Munaxa School or Munaxa Work.',
+    q: 'Do we need other Munaxa products?',
+    a: 'No. Munaxa Docs is sold and runs on its own. It does not depend on Munaxa Work or Munaxa School.',
   },
+];
+
+const audit = [
+  { t: 'Signature witnessed · SOP-2026-0014', h: 'a3f2…9c' },
+  { t: 'Revision 3 published', h: '77be…41' },
+  { t: 'Read and acknowledged · 42 people', h: '1c9a…7d' },
+  { t: 'Approval delegated · 3 days', h: 'f63b…6e' },
 ];
 
 export default function DocsPage() {
@@ -90,140 +88,83 @@ export default function DocsPage() {
       <JsonLd
         data={productJsonLd({
           name: 'Munaxa Docs',
-          category: 'Document management',
+          category: 'Document management system',
           description,
           path: '/docs',
           image: '/shots/docs-dashboard.png',
-          faqs: faqs,
+          faqs,
         })}
       />
-      <SiteHeader
+      <ProductPage
         product="docs"
         links={[
           { label: 'Features', href: anchor('features') },
-          { label: 'Compliance', href: '#compliance' },
+          { label: 'Audit', href: '#audit' },
+          { label: 'Security', href: '#security' },
           { label: 'FAQ', href: '#faq' },
         ]}
-        cta={{ label: 'Contact us', href: '#demo' }}
-      />
-      <main>
-        <ProductHero
-          product="docs"
-          kicker="Document management system"
-          title="Every document a controlled record."
-          sub="Lifecycle, permanent numbering, approvals, e-signatures and a tamper-proof audit trail. Document control for organizations that answer to auditors."
-          primaryCta="Contact us"
-          bullets={[
-            'Part 11-style witnessed signatures',
-            'Hash-chained audit trail',
-            'OCR full-text search',
-          ]}
-          shot={{
-            src: '/shots/docs-dashboard.png',
-            alt: 'Munaxa Docs home dashboard',
-            url: 'docs.munaxa.com',
-          }}
-        />
-        <Facts
-          items={[
-            {
-              value: '1',
-              text: 'Revision in force at any time. Readers never see a draft by mistake.',
-            },
-            {
-              value: '6',
-              text: 'Lifecycle states, from draft through review, approval and publication to retirement.',
-            },
-            {
-              value: '0',
-              text: 'Ways to quietly edit the history. Every entry is chained to the one before.',
-            },
-          ]}
-        />
-        <FeaturesIntro
-          product="docs"
-          title="A file share stores files. Munaxa Docs controls them."
-        />
-        <Feature
-          product="docs"
-          index="01"
-          label="Lifecycle and revisions"
-          title="Always the right version, with no guessing."
-          body="Each document moves through a controlled lifecycle and gets a permanent number on approval. While a new revision is being reviewed, everyone else keeps reading the one in force."
-          checks={[
-            'Permanent numbering: QM-0001 stays QM-0001',
-            'Check-out locks and controlled templates',
-          ]}
-          visual={<LifecycleMock />}
-        />
-        <Feature
-          product="docs"
-          index="02"
-          label="Approval workflows"
-          title="Approvals that keep moving, even when people are away."
-          body="Multi-step workflows route each document to the right people in the right order. Steps have deadlines, overdue steps escalate, and delegation covers leave and travel."
-          checks={[
-            'Deadlines, escalation and delegation on every step',
-            'Approve in bulk, or return with comments',
-          ]}
-          visual={<WorkflowMock />}
-          visualFirst
-        />
-        <Feature
-          product="docs"
-          index="03"
-          label="Search"
-          title="Find any document by what's written inside it."
-          body="Full-text search covers every document, including scanned paper through OCR. Filter by type, department, status or number, and preview without downloading."
-          checks={['OCR makes scans searchable', 'Results only include what each user may see']}
-          visual={<SearchMock />}
-        />
-        <Feature
-          product="docs"
-          id="compliance"
-          index="04"
-          label="Signatures and audit"
-          title="Give auditors evidence they can check."
-          body="Electronic signatures re-verify identity and record what each signature means. Every action is written to a hash-chained audit trail, so an auditor's question becomes a quick lookup."
-          checks={['Part 11-style witnessed attestation', 'Retention policies and legal hold']}
-          visual={<AuditMock />}
-          visualFirst
-          last
-        />
-        <Capabilities productName="Munaxa Docs" items={capabilities} shaded />
-        <SecurityStrip
-          title="Controlled documents deserve enterprise-grade protection."
-          text="Single sign-on with MFA, role-based access, encryption with key rotation, session control and a SIEM event stream. All of it comes standard."
-        />
-        <Faq title="Questions quality teams ask us." items={faqs} />
-        <DemoBand
-          product="docs"
-          title="Bring us your hardest document process."
-          sub="Tell us how it works today, and a Munaxa Docs specialist will get back to you about running it as a controlled workflow, with your numbering scheme and your approval chain."
-        >
+        kicker="Document control"
+        title={['Every document', 'a controlled record.']}
+        lead="Know which version is in force, who approved it and when. Approvals that keep moving, witnessed e-signatures and a history auditors can check."
+        cards={[
+          {
+            label: 'SOP-2026-0014 · Rev 3',
+            value: 'In force',
+            note: 'History chain verified',
+            ok: true,
+          },
+          { label: 'Awaiting approval', value: '4', note: 'Two due this week' },
+        ]}
+        featuresTitle="A file share stores files. Munaxa Docs controls them."
+        features={features}
+        included={included}
+        securityTitle="Controlled documents deserve enterprise-grade protection."
+        securityPart="Each reader sees only the libraries they are allowed to."
+        faqWho="quality teams"
+        faqs={faqs}
+        endTitle="See Munaxa Docs with one of your procedures."
+        endText="Tell us which documents you control today. We reply within one working day, Sunday to Thursday, and in 30 minutes we take one through review, approval and publication."
+        form={
           <DemoForm
             product="docs"
             page="/docs"
             namePlaceholder="Rami Salameh"
             emailPlaceholder="rami@company.com"
-            organization={{ label: 'Organization', placeholder: 'Company name' }}
-            detail={{ label: 'Industry', placeholder: 'e.g. Pharma' }}
-            submitLabel="Contact us"
+            organization={{ label: 'Organisation', placeholder: 'Company name' }}
+            detail={{ label: 'Users', placeholder: 'e.g. 40' }}
+            submitLabel="Book a 30-minute walk-through"
             submitClassName={productTone.docs.solid}
-            note="A Munaxa Docs specialist will get back to you."
+            note="We reply within one working day, Sunday to Thursday."
             sentTitle="Request received."
-            sentBody="A Munaxa Docs specialist will be in touch soon."
+            sentBody="We’ll reply within one working day, Sunday to Thursday, to agree a time for your walk-through."
           />
-        </DemoBand>
-      </main>
-      <SiteFooter
-        blurb={description}
-        company={[
-          { label: 'About Munaxa', href: '/about' },
-          { label: 'Security', href: '/#security' },
-          { label: 'Contact sales', href: '#demo' },
-        ]}
-      />
+        }
+      >
+        <section id="audit" className="sec dark">
+          <div className="w pgrid">
+            <div>
+              <div className="ey on-dark">Built for audit</div>
+              <h2 className="h2 d">Give auditors evidence they can check.</h2>
+              <p className="sub">
+                Every action is chained to the one before. If anything in the past is altered, the
+                chain stops matching the next time it is verified.
+              </p>
+            </div>
+            <div className="log">
+              <div className="top">
+                <b>Audit log</b>
+                <span className="pill">Chain intact</span>
+              </div>
+              {audit.map((a) => (
+                <div key={a.t} className="row">
+                  <span>{a.t}</span>
+                  <code>{a.h}</code>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </ProductPage>
     </>
   );
 }

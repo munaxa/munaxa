@@ -18,22 +18,22 @@ export const metadata: Metadata = pageMetadata({
 
 const products = [
   {
-    href: '/school',
-    name: 'Munaxa School',
-    what: 'School management system',
-    text: 'For K-12 schools and school groups: admissions, timetables, attendance, grading, fees and communication with families, in Arabic and English.',
-  },
-  {
     href: '/work',
     name: 'Munaxa Work',
     what: 'HR and payroll software',
-    text: 'Human capital management on one employee record: hiring, onboarding, attendance, leave, payroll and performance.',
+    text: 'For companies: employee records, attendance with clock-in on the phone, leave, claims, payroll with Social Security and income tax, payslips and HR reports, in Arabic and English.',
+  },
+  {
+    href: '/school',
+    name: 'Munaxa School',
+    what: 'School management system',
+    text: 'For K-12 schools and school groups: admissions, timetables, attendance, grading, fees, bus tracking and communication with families, in Arabic and English.',
   },
   {
     href: '/docs',
     name: 'Munaxa Docs',
     what: 'Document management system',
-    text: 'Document control for organizations that answer to auditors: lifecycles, permanent numbering, approvals, e-signatures and a tamper-proof audit trail.',
+    text: 'Document control for organizations that answer to auditors: lifecycles, permanent numbering, approvals, e-signatures and a tamper-evident audit trail.',
   },
 ];
 
@@ -51,7 +51,7 @@ export default function AboutPage() {
     <InfoPage
       eyebrow="About Munaxa"
       title="We build the systems schools and businesses run on."
-      intro="Munaxa Corporate is a software company based in Jordan. We make three standalone applications, Munaxa School, Munaxa Work and Munaxa Docs, each sold on its own and all built on one enterprise security platform."
+      intro="Munaxa Corporate is a software company based in Jordan. We make three standalone applications, Munaxa Work, Munaxa School and Munaxa Docs, each sold on its own and all built on one enterprise security platform."
     >
       <JsonLd
         data={infoPageJsonLd({ type: 'AboutPage', name: title, description, path: '/about' })}
@@ -77,9 +77,9 @@ export default function AboutPage() {
         Buy the product you need
       </h2>
       <p className="mt-4 text-base leading-relaxed text-neutral-700">
-        Each product has its own license and runs on its own. A school can run Munaxa School without
-        Munaxa Work or Munaxa Docs, and a company can run Munaxa Docs without either of the others.
-        There is no bundle to buy.
+        Each product has its own license and runs on its own. A company can run Munaxa Work without
+        Munaxa School or Munaxa Docs, and a school can run Munaxa School on its own. There is no
+        bundle to buy.
       </p>
 
       <h2 className="font-display mt-14 text-2xl font-semibold tracking-tight">
@@ -101,8 +101,8 @@ export default function AboutPage() {
         Arabic and English
       </h2>
       <p className="mt-4 text-base leading-relaxed text-neutral-700">
-        In Munaxa School every screen works in both languages, with proper right-to-left layout, so
-        Arabic-speaking staff and parents get the same product as everyone else.
+        Munaxa Work, Munaxa School and Munaxa Docs work in Arabic and English, with proper
+        right-to-left layout. Each person chooses their own language.
       </p>
 
       <h2 className="font-display mt-14 text-2xl font-semibold tracking-tight">Talk to us</h2>
