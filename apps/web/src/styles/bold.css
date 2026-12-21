@@ -3,7 +3,7 @@
  *
  * Everything sits under `.bx`, so it never leaks into the platform components a page still uses
  * (the demo form, the legal pages' prose). Each page sets its product's colours on the `.bx`
- * element: --c (brand), --c2 (deep brand), --glow, --accent (the headline's second line) and
+ * element: --c (brand), --c2 (deep brand), --glow, --hi (the headline's second line) and
  * --art (the background picture). Headlines use one solid colour, never a gradient.
  */
 
@@ -98,9 +98,23 @@
   filter: blur(20px);
   pointer-events: none;
 }
+/* The top bar stays in place while the page scrolls (owner, 21 Dec 2026). */
 .bx .hd {
-  position: relative;
-  z-index: 20;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(10, 10, 16, 0.94);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.bx .hero {
+  padding-top: 84px;
+}
+html:has(.bx .hd) {
+  scroll-padding-top: 100px;
 }
 .bx .hd .w {
   display: flex;
@@ -209,7 +223,7 @@
   max-width: 880px;
 }
 .bx .h1 .g {
-  color: var(--accent);
+  color: var(--hi);
 }
 .bx .lead {
   font-size: 20px;
@@ -551,7 +565,7 @@
   font-size: 14px;
   line-height: 1.55;
 }
-.bx .dark {
+.bx .night {
   background: var(--night);
   color: #fff;
 }
@@ -865,7 +879,7 @@
   --c: #6e1e43;
   --c2: #2a0d1c;
   --glow: rgba(110, 30, 67, 0.6);
-  --accent: #f2a9c8;
+  --hi: #f2a9c8;
   --art: url('/art/work.webp');
   --tint: #faf6f8;
   --dot: #e05a93;
@@ -875,7 +889,7 @@
   --c: #0b6e67;
   --c2: #062a2c;
   --glow: rgba(11, 110, 103, 0.6);
-  --accent: #6fded0;
+  --hi: #6fded0;
   --art: url('/art/school.webp');
   --tint: #f2faf9;
   --dot: #00cfc1;
@@ -885,7 +899,7 @@
   --c: #46663e;
   --c2: #1d2a19;
   --glow: rgba(70, 102, 62, 0.6);
-  --accent: #bfe0a4;
+  --hi: #bfe0a4;
   --art: url('/art/docs.webp');
   --tint: #f5f8f2;
   --dot: #9cc58a;
@@ -894,9 +908,9 @@
   background: var(--dot);
 }
 .bx .ey.on-dark {
-  color: var(--accent);
+  color: var(--hi);
 }
-.bx .dark .sub {
+.bx .night .sub {
   color: #b4bccb;
 }
 
@@ -914,10 +928,26 @@
   --c: #2b3a67;
   --c2: #141d35;
   --glow: rgba(43, 58, 103, 0.6);
-  --accent: #9babd5;
+  --hi: #9babd5;
   --art: url('/art/corporate.webp');
   --tint: #f4f7fe;
 }
 .bx.p-corp .hero {
   background: #0a0e1a;
+}
+.bx .other .home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-weight: 600;
+}
+.bx .other .sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.25);
+}
+/* Eyebrows on a dark section read in the light accent, never the dark product colour. */
+.bx .night .ey {
+  color: var(--hi);
 }

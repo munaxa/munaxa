@@ -186,7 +186,7 @@ export default function HubPage() {
           </section>
         ))}
 
-        <section id="security" className="sec dark" style={{ padding: '90px 0' }}>
+        <section id="security" className="sec night" style={{ padding: '90px 0' }}>
           <div className="w secgrid">
             <div>
               <div className="ey">Security</div>

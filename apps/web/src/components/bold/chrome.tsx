@@ -145,7 +145,18 @@ export function ProductHeader({
         </nav>
         <div className="hd-end">
           <span className="other">
-            Also from Munaxa:
+            <Link href="/" className="home">
+              <img
+                src="/branding/group/logos/symbol.png"
+                alt=""
+                width={16}
+                height={16}
+                style={{ filter: 'brightness(0) invert(1)' }}
+              />
+              Munaxa home
+            </Link>
+            <span className="sep" aria-hidden="true" />
+            Also:
             {others.map((p) => (
               <a key={p} href={productRoutes[p]}>
                 {productNames[p].replace('Munaxa ', '')}
@@ -175,9 +186,9 @@ export function Footer({ product }: { product?: BrandedProductId }) {
     <footer className="foot">
       <div className="w">
         <div>
-          <span className="d" style={{ fontWeight: 700, fontSize: 19, color: 'white' }}>
+          <Link href="/" className="d" style={{ fontWeight: 700, fontSize: 19, color: 'white' }}>
             munaxa
-          </span>
+          </Link>
           <span style={{ maxWidth: 340, lineHeight: 1.6, marginTop: 8 }}>
             Three separate products on one security platform.
           </span>

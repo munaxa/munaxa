@@ -140,7 +140,7 @@ export default function DocsPage() {
           />
         }
       >
-        <section id="audit" className="sec dark">
+        <section id="audit" className="sec night">
           <div className="w pgrid">
             <div>
               <div className="ey on-dark">Built for audit</div>
