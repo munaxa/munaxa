@@ -860,14 +860,6 @@
 
 /* Product colours. On a product page the `.bx` element carries one; on the home page each band
  * carries its own. */
-.bx.p-hub {
-  --c: #6e1e43;
-  --c2: #2a0d1c;
-  --glow: rgba(110, 30, 67, 0.55);
-  --accent: rgba(255, 255, 255, 0.55);
-  --art: url('/art/night.webp');
-  --tint: #faf6f8;
-}
 .bx.p-work,
 .bx .p-work {
   --c: #6e1e43;

@@ -120,7 +120,7 @@ const security = [
 
 export default function HubPage() {
   return (
-    <div className="bx p-hub">
+    <div className="bx p-corp">
       <JsonLd data={hubJsonLd(faqs)} />
       <section className="hero">
         <div className="art" aria-hidden="true" />
