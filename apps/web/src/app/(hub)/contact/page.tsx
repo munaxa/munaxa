@@ -31,8 +31,8 @@ export default function ContactPage() {
       <div className="rounded-2xl border border-border bg-card p-6 shadow-card sm:p-9">
         <DemoForm
           page="/contact"
-          namePlaceholder="Rania Khalil"
-          emailPlaceholder="rania@organization.com"
+          namePlaceholder="Sally Haj"
+          emailPlaceholder="sally@organization.com"
           organization={{ label: 'Organization', placeholder: 'School, company or institution' }}
           submitLabel="Contact us"
           submitClassName={HUB_SOLID}

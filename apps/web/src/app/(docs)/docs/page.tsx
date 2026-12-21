@@ -76,7 +76,7 @@ const faqs = [
 ];
 
 const audit = [
-  { t: 'Signature witnessed · SOP-2026-0014', h: 'Dana Haddad · 09:42' },
+  { t: 'Signature witnessed · SOP-2026-0014', h: 'Sally Haj · 09:42' },
   { t: 'Revision 3 published', h: 'Omar Nasser · 09:15' },
   { t: 'Read and acknowledged · 42 people', h: 'Yesterday · 16:30' },
   { t: 'Approval delegated · 3 days', h: 'Lina Saleh · Yesterday' },
@@ -128,8 +128,8 @@ export default function DocsPage() {
           <DemoForm
             product="docs"
             page="/docs"
-            namePlaceholder="Rami Salameh"
-            emailPlaceholder="rami@company.com"
+            namePlaceholder="Sally Haj"
+            emailPlaceholder="sally@company.com"
             organization={{ label: 'Organisation', placeholder: 'Company name' }}
             detail={{ label: 'Users', placeholder: 'e.g. 40' }}
             submitLabel="Book a 30-minute walk-through"
@@ -140,7 +140,7 @@ export default function DocsPage() {
           />
         }
       >
-        <section id="audit" className="sec dark">
+        <section id="audit" className="sec night">
           <div className="w pgrid">
             <div>
               <div className="ey on-dark">Built for audit</div>
