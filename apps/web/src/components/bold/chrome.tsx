@@ -79,24 +79,31 @@ const companyLinks: Link[] = [
   { label: 'Contact', href: '/contact' },
 ];
 
+/** The Munaxa mark and name: the home link at the top left of every page. */
+function MunaxaBrand() {
+  return (
+    <Link href="/" className="brand" aria-label="Munaxa home">
+      <img
+        src="/branding/group/logos/symbol.png"
+        alt=""
+        width={28}
+        height={28}
+        style={{ filter: 'brightness(0) invert(1)' }}
+      />
+      <span className="d" style={{ fontWeight: 700, fontSize: 21 }}>
+        munaxa
+      </span>
+    </Link>
+  );
+}
+
 /** The header of the home page, About, Contact and the legal pages. */
 export function HubHeader() {
   const products = productOrder.map((p) => ({ label: productNames[p], href: productRoutes[p] }));
   return (
     <header className="hd">
       <div className="w">
-        <Link href="/" className="brand" aria-label="Munaxa home">
-          <img
-            src="/branding/group/logos/symbol.png"
-            alt=""
-            width={28}
-            height={28}
-            style={{ filter: 'brightness(0) invert(1)' }}
-          />
-          <span className="d" style={{ fontWeight: 700, fontSize: 21 }}>
-            munaxa
-          </span>
-        </Link>
+        <MunaxaBrand />
         <nav className="nav" aria-label="Main">
           {[...products, companyLinks[0]!].map((l) => (
             <a key={l.href} href={l.href}>
@@ -129,10 +136,9 @@ export function ProductHeader({
   return (
     <header className="hd">
       <div className="w">
-        {/* The logo goes to munaxa.com, the usual place for a site's home (owner, 21 Dec). */}
-        <Link href="/" className="brand" aria-label="Munaxa home">
-          <ProductLockup product={product} height={34} />
-        </Link>
+        {/* Top left is always Munaxa itself, the way home from every page (owner, 21 Dec); the
+            product's own name and logo sit in the page banner instead. */}
+        <MunaxaBrand />
         <nav className="nav" aria-label={productNames[product]}>
           {links.map((l) => (
             <a key={l.href} href={l.href}>

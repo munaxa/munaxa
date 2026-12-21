@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { BrandedProductId } from '@munaxa/ui';
-import { Footer, ProductHeader, productNames, type Link } from './chrome';
+import { Footer, ProductHeader, ProductLockup, type Link } from './chrome';
 import { anchor } from '@/lib/anchor';
 
 export interface Item {
@@ -37,7 +37,6 @@ export function ProductPage(p: {
   endText: string;
   form: ReactNode;
 }) {
-  const name = productNames[p.product];
   return (
     <div className={`bx p-${p.product}`}>
       <section className="hero">
@@ -49,10 +48,10 @@ export function ProductPage(p: {
           cta={{ label: 'Book a walk-through', href: '#demo' }}
         />
         <div className="w hcont">
-          <span className="kicker glass">
-            <b>{name}</b>
-            {p.kicker}
-          </span>
+          <div className="plock">
+            <ProductLockup product={p.product} height={64} />
+            <span className="kicker glass">{p.kicker}</span>
+          </div>
           <h1 className="h1 d">
             {p.title[0]} <span className="g">{p.title[1]}</span>
           </h1>
