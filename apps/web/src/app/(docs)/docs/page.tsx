@@ -69,6 +69,10 @@ const faqs = [
     a: 'It is built for audit. Signatures check the signer again and record their meaning, the history is chained so it cannot be quietly changed, and retention and legal hold are built in.',
   },
   {
+    q: 'Will Munaxa Docs get us ISO 9001 certified?',
+    a: 'No software can certify a company: an accredited certification body audits you. Munaxa Docs runs the document control that ISO 9001:2015 and the new ISO 9001:2026 ask for: numbered documents and revisions, approvals and e-signatures, access per library, retention, and a history your auditor can check. Management reviews, internal audits and corrective actions are run outside Docs.',
+  },
+  {
     q: 'Can it connect to our other systems?',
     a: 'Yes, through the API, webhooks and sign-in with your company’s identity provider.',
   },
