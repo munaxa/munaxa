@@ -20,6 +20,23 @@ export const productOrder: BrandedProductId[] = ['work', 'school', 'docs'];
 
 const lockupHeight: Record<BrandedProductId, number> = { work: 326, school: 327, docs: 341 };
 
+// School shows its own colour, abyssal teal #063F47 (owner, 22 Dec 2026), not the platform's lighter
+// on-dark teal: public/brand/school-lockup-on-dark.png is the platform lockup with the mark recoloured.
+const lockupSrc: Record<BrandedProductId, string> = {
+  work: '/branding/work/logos/horizontal-lockup-on-dark.png',
+  school: '/brand/school-lockup-on-dark.png',
+  docs: '/branding/docs/logos/horizontal-lockup-on-dark.png',
+};
+
+/** The application's own logo mark on a small white tile, used wherever a product is listed. */
+export function AppIcon({ product, size = 20 }: { product: BrandedProductId; size?: number }) {
+  return (
+    <span className="appicon" style={{ width: size, height: size }} aria-hidden="true">
+      <img src={`/branding/${product}/logos/symbol.png`} alt="" width={size} height={size} />
+    </span>
+  );
+}
+
 export function ProductLockup({
   product,
   height,
@@ -31,7 +48,7 @@ export function ProductLockup({
 }) {
   return (
     <img
-      src={`/branding/${product}/logos/horizontal-lockup-on-dark.png`}
+      src={lockupSrc[product]}
       alt={productNames[product]}
       width={Math.round((1600 / lockupHeight[product]) * height)}
       height={height}
@@ -151,7 +168,7 @@ export function ProductHeader({
             Also from Munaxa:
             {others.map((p) => (
               <a key={p} href={productRoutes[p]} className={`chip p-${p}`}>
-                <span className="dot" aria-hidden="true" />
+                <AppIcon product={p} size={18} />
                 {productNames[p].replace('Munaxa ', '')}
               </a>
             ))}

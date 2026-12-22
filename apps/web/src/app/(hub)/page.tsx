@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import type { BrandedProductId } from '@munaxa/ui';
 import {
+  AppIcon,
   Footer,
   HubHeader,
   Phone,
@@ -142,7 +143,7 @@ export default function HubPage() {
           <div className="pick">
             {productOrder.map((p) => (
               <a key={p} href={productRoutes[p]} className={`glass p-${p}`}>
-                <span className="dot" aria-hidden="true" />
+                <AppIcon product={p} size={30} />
                 <div className="t d">{productNames[p]}</div>
                 <div className="s">{pickLine[p]} →</div>
               </a>
