@@ -8,10 +8,10 @@ import { pageMetadata } from '@/components/root-document';
 import { productTone } from '@/lib/products';
 
 const description =
-  'Munaxa Work runs payroll in Jordan with Social Security and income tax included, and keeps attendance, leave, claims and payroll on one employee record, in Arabic and English, with an app on every employee’s phone.';
+  'Munaxa Work runs payroll with social security and income tax included, and keeps attendance, leave, claims and payroll on one employee record, in Arabic and English, with an app on every employee’s phone.';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Munaxa Work: HR and payroll software for Jordan',
+  title: 'Munaxa Work: HR and payroll software',
   description,
   path: '/work',
   image: {
@@ -131,7 +131,7 @@ export default function WorkPage() {
           { label: 'FAQ', href: '#faq' },
         ]}
         kicker="HR and payroll"
-        title={['Run payroll in Jordan,', 'Social Security and income tax included.']}
+        title={['Run payroll with', 'social security and income tax included.']}
         lead="Attendance, leave, claims and payroll on one employee record, in Arabic and English. Every number on the payslip shows where it came from."
         cards={[
           {
@@ -177,8 +177,7 @@ export default function WorkPage() {
               </div>
               <p className="sub" style={{ fontSize: 20 }}>
                 Sally’s December payslip on a basic salary of 2,430 JOD. Each line shows its rule,
-                and the method was checked against a Jordanian accountant’s real payslips, to the
-                last fils.
+                and the method was checked against an accountant’s real payslips, to the last fils.
               </p>
             </div>
             <div className="rows">
