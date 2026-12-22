@@ -105,7 +105,7 @@ const bands: Band[] = [
       'Witnessed electronic signatures',
     ],
     shot: '/shots/docs-dashboard.webp',
-    shotAlt: 'Munaxa Docs home: approvals waiting, recently opened documents and favourites',
+    shotAlt: 'Munaxa Docs home: approvals waiting, the documents on your desk and favourites',
   },
 ];
 
