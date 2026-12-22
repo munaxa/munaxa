@@ -159,7 +159,7 @@ export default function HubPage() {
             <div className="sh" aria-hidden="true" />
             <div className="w">
               <div>
-                <ProductLockup product={b.product} height={44} className="lock" />
+                <ProductLockup product={b.product} height={40} className="lock" />
                 <h2 className="d">{b.title}</h2>
                 <p>{b.text}</p>
                 <ul className="ticks">

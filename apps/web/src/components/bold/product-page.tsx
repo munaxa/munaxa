@@ -49,7 +49,7 @@ export function ProductPage(p: {
         />
         <div className="w hcont">
           <div className="plock">
-            <ProductLockup product={p.product} height={64} />
+            <ProductLockup product={p.product} height={52} />
             <span className="kicker glass">{p.kicker}</span>
           </div>
           <h1 className="h1 d">

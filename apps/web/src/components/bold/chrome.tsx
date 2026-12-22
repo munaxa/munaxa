@@ -20,14 +20,6 @@ export const productOrder: BrandedProductId[] = ['work', 'school', 'docs'];
 
 const lockupHeight: Record<BrandedProductId, number> = { work: 326, school: 327, docs: 341 };
 
-// School shows its own colour, abyssal teal #063F47 (owner, 22 Dec 2026), not the platform's lighter
-// on-dark teal: public/brand/school-lockup-on-dark.png is the platform lockup with the mark recoloured.
-const lockupSrc: Record<BrandedProductId, string> = {
-  work: '/branding/work/logos/horizontal-lockup-on-dark.png',
-  school: '/brand/school-lockup-on-dark.png',
-  docs: '/branding/docs/logos/horizontal-lockup-on-dark.png',
-};
-
 /** The application's own logo mark on a small white tile, used wherever a product is listed. */
 export function AppIcon({ product, size = 20 }: { product: BrandedProductId; size?: number }) {
   return (
@@ -46,14 +38,17 @@ export function ProductLockup({
   height: number;
   className?: string;
 }) {
+  // On the dark banners every product logo sits on a white tile in its own colours, so the dark
+  // brand colour stays readable (owner, 22 Dec 2026).
   return (
-    <img
-      src={lockupSrc[product]}
-      alt={productNames[product]}
-      width={Math.round((1600 / lockupHeight[product]) * height)}
-      height={height}
-      className={className}
-    />
+    <span className={`ltile${className ? ` ${className}` : ''}`}>
+      <img
+        src={`/branding/${product}/logos/horizontal-lockup.png`}
+        alt={productNames[product]}
+        width={Math.round((1600 / lockupHeight[product]) * height)}
+        height={height}
+      />
+    </span>
   );
 }
 
