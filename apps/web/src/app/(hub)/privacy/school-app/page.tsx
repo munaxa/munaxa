@@ -64,6 +64,7 @@ const sections: ProseSection[] = [
     body: [
       'Only to run the school services the school uses Munaxa School for (teaching, attendance, communication with families, fees and the school bus), to keep accounts secure, and to meet legal obligations. The school does this on the basis of the consent it collects, or where the law allows processing without consent.',
       'No profiling and no automated decisions: the apps do not analyse you or your child to predict behaviour, and no decision about anyone is made by a computer on its own.',
+      'We use trusted service providers to host the service and deliver notifications, bound to protect your data as we do.',
     ],
   },
   {
@@ -147,7 +148,7 @@ const arabic: { heading: string; body: string }[] = [
   },
   {
     heading: 'لماذا تُستخدم',
-    body: 'فقط لتشغيل خدمات المدرسة (التعليم والحضور والتواصل مع الأسر والرسوم والحافلة) وحماية الحسابات والالتزامات القانونية، بناءً على الموافقة التي تجمعها المدرسة أو حيث يسمح القانون بالمعالجة دون موافقة. لا يوجد تنميط ولا قرارات آلية: لا تحلل التطبيقات سلوكك أو سلوك طفلك، ولا يتخذ الحاسوب وحده أي قرار بشأن أحد.',
+    body: 'فقط لتشغيل خدمات المدرسة (التعليم والحضور والتواصل مع الأسر والرسوم والحافلة) وحماية الحسابات والالتزامات القانونية، بناءً على الموافقة التي تجمعها المدرسة أو حيث يسمح القانون بالمعالجة دون موافقة. لا يوجد تنميط ولا قرارات آلية: لا تحلل التطبيقات سلوكك أو سلوك طفلك، ولا يتخذ الحاسوب وحده أي قرار بشأن أحد. نستعين بمزوّدي خدمات موثوقين لاستضافة الخدمة وإيصال الإشعارات، ملزَمين بحماية بياناتك كما نحميها.',
   },
   {
     heading: 'نقل البيانات خارج الأردن',
