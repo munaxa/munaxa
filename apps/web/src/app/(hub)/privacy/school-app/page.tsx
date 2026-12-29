@@ -74,18 +74,6 @@ const sections: ProseSection[] = [
     ],
   },
   {
-    id: 'who-processes',
-    heading: 'Who processes it for us',
-    body: [
-      [
-        'Amazon Web Services, which hosts the Munaxa School service and its data in the European Union (Frankfurt, Germany), sends sign-in and password reset emails, and works out road paths for buses from the stops’ positions.',
-        'Google Firebase Cloud Messaging, which delivers notifications to your phone.',
-        'Munaxa’s own map service (maps.munaxa.com), which sends the maps in the apps. It receives the map area being shown, not who you are.',
-      ],
-      'The school’s authorized staff see the data their role allows. A teacher sees their own classes; a parent sees only their own children. We disclose data to others only where the law requires it.',
-    ],
-  },
-  {
     id: 'outside-jordan',
     heading: 'Data kept outside Jordan',
     body: [
@@ -162,8 +150,8 @@ const arabic: { heading: string; body: string }[] = [
     body: 'فقط لتشغيل خدمات المدرسة (التعليم والحضور والتواصل مع الأسر والرسوم والحافلة) وحماية الحسابات والالتزامات القانونية، بناءً على الموافقة التي تجمعها المدرسة أو حيث يسمح القانون بالمعالجة دون موافقة. لا يوجد تنميط ولا قرارات آلية: لا تحلل التطبيقات سلوكك أو سلوك طفلك، ولا يتخذ الحاسوب وحده أي قرار بشأن أحد.',
   },
   {
-    heading: 'من يعالجها ونقلها خارج الأردن',
-    body: 'Amazon Web Services لاستضافة الخدمة وبياناتها في الاتحاد الأوروبي (فرانكفورت، ألمانيا) ولإرسال رسائل البريد ولحساب طرق الحافلات من مواقع المحطات، وGoogle Firebase لإيصال الإشعارات، وخدمة خرائط Munaxa الخاصة (maps.munaxa.com) التي لا تعرف هويتك. يحمي النظام الأوروبي العام لحماية البيانات البيانات بمستوى لا يقل عن القانون الأردني، كما يشترط القانون قبل نقل البيانات خارج المملكة. تمر الإشعارات عبر خوادم Google التي قد تكون خارج الأردن والاتحاد الأوروبي، ولا يُرسل إليها إلا رمز الإشعار ونصه. يرى موظفو المدرسة المخوّلون ما تسمح به أدوارهم، ويرى ولي الأمر أبناءه فقط، ولا نفصح عن البيانات لغيرهم إلا حيث يفرض القانون.',
+    heading: 'نقل البيانات خارج الأردن',
+    body: 'تُستضاف الخدمة وبياناتها في الاتحاد الأوروبي، ويحمي النظام الأوروبي العام لحماية البيانات البيانات بمستوى لا يقل عن القانون الأردني، كما يشترط القانون قبل نقل البيانات خارج المملكة. تمر الإشعارات عبر خوادم Google التي قد تكون خارج الأردن والاتحاد الأوروبي، ولا يُرسل إليها إلا رمز الإشعار ونصه.',
   },
   {
     heading: 'مدة الحفظ والحماية',
